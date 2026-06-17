@@ -1,0 +1,866 @@
+<!--
+  Race4All — Racing Event Booking App Landing Page
+  ------------------------------------------------------------------
+  Drop-in ready for the Elementor "HTML" widget.
+
+  HOW TO USE:
+  1. In Elementor, drag an "HTML" widget onto a full-width / canvas section.
+  2. Paste this entire file (everything below) into the widget.
+  3. Publish. No external libraries required.
+
+  NOTES:
+  - Every style and script is scoped under #r4a so it will NOT clash
+    with your Elementor theme's CSS/JS.
+  - Fully responsive (desktop / tablet / mobile).
+  - Animations are GPU-friendly (transform/opacity) and respect
+    prefers-reduced-motion for accessibility.
+-->
+
+<div id="r4a">
+  <style>
+    /* ============================================================
+       RACE4ALL — SCOPED STYLES (#r4a)
+       Palette: Black (primary) · Red (secondary) · White (tertiary)
+    ============================================================ */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap');
+
+    #r4a *,
+    #r4a *::before,
+    #r4a *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #r4a {
+      --black: #050505;
+      --ink: #0c0c0e;
+      --panel: #121216;
+      --panel-2: #16161b;
+      --red: #e10600;
+      --red-bright: #ff2b22;
+      --red-deep: #b00500;
+      --white: #ffffff;
+      --muted: #b6b6c0;
+      --line: rgba(255,255,255,0.08);
+      --radius: 18px;
+      --shadow-red: 0 18px 50px -18px rgba(225,6,0,0.55);
+      --maxw: 1180px;
+
+      position: relative;
+      width: 100%;
+      color: var(--white);
+      background: var(--black);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    #r4a h1, #r4a h2, #r4a h3, #r4a .r4a-eyebrow, #r4a .r4a-logo {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+      line-height: 1.05;
+    }
+
+    #r4a a { color: inherit; text-decoration: none; }
+    #r4a img { max-width: 100%; display: block; }
+    #r4a ul { list-style: none; }
+
+    #r4a .r4a-wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    #r4a .r4a-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 2.5px; color: var(--red-bright);
+      padding: 8px 14px; border: 1px solid rgba(225,6,0,0.35);
+      border-radius: 999px; background: rgba(225,6,0,0.08);
+    }
+    #r4a .r4a-eyebrow::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--red-bright); box-shadow: 0 0 10px var(--red-bright);
+      animation: r4a-pulse 1.8s infinite;
+    }
+
+    /* ---------- Buttons ---------- */
+    #r4a .r4a-btn {
+      position: relative; display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 15px; letter-spacing: 0.4px;
+      padding: 15px 28px; border-radius: 999px; cursor: pointer;
+      border: 1px solid transparent; overflow: hidden;
+      transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background .25s ease, color .25s ease;
+      will-change: transform;
+    }
+    #r4a .r4a-btn-primary { background: var(--red); color: #fff; box-shadow: var(--shadow-red); }
+    #r4a .r4a-btn-primary::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+      transform: translateX(-120%); transition: transform .6s ease;
+    }
+    #r4a .r4a-btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 22px 60px -16px rgba(225,6,0,0.75); background: var(--red-bright); }
+    #r4a .r4a-btn-primary:hover::after { transform: translateX(120%); }
+    #r4a .r4a-btn-ghost { background: transparent; color: #fff; border-color: var(--line); }
+    #r4a .r4a-btn-ghost:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.05); }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #r4a .r4a-nav {
+      position: sticky; top: 0; z-index: 50; width: 100%;
+      transition: background .35s ease, backdrop-filter .35s ease, border-color .35s ease, padding .35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    #r4a .r4a-nav.r4a-scrolled {
+      background: rgba(5,5,5,0.82);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+    #r4a .r4a-nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; max-width: var(--maxw); margin: 0 auto; }
+    #r4a .r4a-logo { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; text-transform: uppercase; }
+    #r4a .r4a-logo b { color: var(--red); }
+    #r4a .r4a-logo-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--red), var(--red-deep));
+      display: grid; place-items: center; box-shadow: var(--shadow-red);
+      position: relative; overflow: hidden;
+    }
+    #r4a .r4a-logo-mark span { width: 16px; height: 3px; background: #fff; border-radius: 2px; box-shadow: 0 6px 0 rgba(255,255,255,0.85), 0 -6px 0 rgba(255,255,255,0.55); transform: skewX(-18deg); }
+
+    #r4a .r4a-menu { display: flex; align-items: center; gap: 30px; }
+    #r4a .r4a-menu a { font-size: 15px; color: var(--muted); position: relative; transition: color .25s ease; }
+    #r4a .r4a-menu a::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: var(--red); transition: width .3s ease; }
+    #r4a .r4a-menu a:hover { color: #fff; }
+    #r4a .r4a-menu a:hover::after { width: 100%; }
+
+    #r4a .r4a-nav-cta { display: flex; align-items: center; gap: 14px; }
+    #r4a .r4a-burger { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 8px; }
+    #r4a .r4a-burger span { width: 26px; height: 2px; background: #fff; border-radius: 2px; transition: transform .3s ease, opacity .3s ease; }
+    #r4a .r4a-nav.r4a-open .r4a-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #r4a .r4a-nav.r4a-open .r4a-burger span:nth-child(2) { opacity: 0; }
+    #r4a .r4a-nav.r4a-open .r4a-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #r4a .r4a-hero { position: relative; padding: 90px 0 110px; overflow: hidden; }
+    #r4a .r4a-hero-bg { position: absolute; inset: 0; z-index: 0; }
+    #r4a .r4a-hero-bg::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(900px 520px at 78% 12%, rgba(225,6,0,0.28), transparent 60%),
+        radial-gradient(700px 500px at 10% 90%, rgba(225,6,0,0.12), transparent 60%),
+        var(--black);
+    }
+    /* moving speed streaks */
+    #r4a .r4a-streaks { position: absolute; inset: 0; opacity: .5; overflow: hidden; }
+    #r4a .r4a-streaks i {
+      position: absolute; height: 2px; width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(225,6,0,0.9), transparent);
+      border-radius: 2px; animation: r4a-streak linear infinite;
+    }
+    #r4a .r4a-grid-floor {
+      position: absolute; inset: auto 0 0 0; height: 42%;
+      background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 46px 46px; mask-image: linear-gradient(to top, #000, transparent);
+      -webkit-mask-image: linear-gradient(to top, #000, transparent);
+      transform: perspective(420px) rotateX(62deg); transform-origin: bottom; opacity: .5;
+    }
+
+    #r4a .r4a-hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 50px; align-items: center; }
+    #r4a .r4a-hero h1 { font-size: clamp(40px, 6vw, 76px); font-weight: 700; text-transform: uppercase; margin: 22px 0 18px; }
+    #r4a .r4a-hero h1 .r4a-hl { color: var(--red); position: relative; }
+    #r4a .r4a-hero h1 .r4a-hl::after { content: ""; position: absolute; left: 0; bottom: 6px; width: 100%; height: 10px; background: rgba(225,6,0,0.25); z-index: -1; }
+    #r4a .r4a-hero p.r4a-lead { font-size: clamp(16px, 2.1vw, 19px); color: var(--muted); max-width: 540px; margin-bottom: 32px; }
+    #r4a .r4a-hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    #r4a .r4a-store-note { font-size: 13px; color: var(--muted); margin-top: 18px; display: flex; align-items: center; gap: 8px; }
+    #r4a .r4a-stars { color: #ffce32; letter-spacing: 2px; }
+
+    /* hero stats strip */
+    #r4a .r4a-hero-stats { display: flex; gap: 34px; margin-top: 42px; flex-wrap: wrap; }
+    #r4a .r4a-hero-stats .r4a-stat b { font-family: 'Oswald'; font-size: 34px; color: #fff; display: block; line-height: 1; }
+    #r4a .r4a-hero-stats .r4a-stat span { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+
+    /* phone mockup */
+    #r4a .r4a-phone-stage { position: relative; display: grid; place-items: center; min-height: 520px; }
+    #r4a .r4a-phone {
+      position: relative; width: 290px; height: 590px; border-radius: 44px;
+      background: linear-gradient(160deg, #1c1c22, #0a0a0c);
+      border: 10px solid #000; box-shadow: 0 40px 90px -30px rgba(0,0,0,0.9), var(--shadow-red);
+      padding: 14px; animation: r4a-float 6s ease-in-out infinite;
+    }
+    #r4a .r4a-phone::before { content: ""; position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 110px; height: 22px; background: #000; border-radius: 0 0 16px 16px; z-index: 3; }
+    #r4a .r4a-screen {
+      position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden;
+      background: radial-gradient(120% 60% at 50% 0%, #2a0606, var(--ink) 55%);
+      display: flex; flex-direction: column;
+    }
+    #r4a .r4a-screen-top { padding: 30px 18px 14px; }
+    #r4a .r4a-screen-top small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; }
+    #r4a .r4a-screen-top h4 { font-family: 'Oswald'; font-size: 22px; margin-top: 4px; }
+    #r4a .r4a-screen-search { margin: 4px 18px 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+    #r4a .r4a-screen-list { padding: 4px 14px 16px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+    #r4a .r4a-event-card {
+      background: linear-gradient(135deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px;
+      display: flex; gap: 11px; align-items: center; transform: translateZ(0);
+      animation: r4a-cardin .6s both;
+    }
+    #r4a .r4a-event-card .r4a-ec-ico { width: 42px; height: 42px; border-radius: 11px; background: linear-gradient(135deg, var(--red), var(--red-deep)); display: grid; place-items: center; font-size: 20px; flex: 0 0 auto; }
+    #r4a .r4a-event-card h5 { font-family: 'Inter'; font-size: 13px; font-weight: 700; }
+    #r4a .r4a-event-card span { font-size: 11px; color: var(--muted); }
+    #r4a .r4a-event-card .r4a-ec-go { margin-left: auto; font-size: 10px; font-weight: 700; color: #fff; background: var(--red); padding: 6px 11px; border-radius: 999px; text-transform: uppercase; letter-spacing: 1px; }
+    #r4a .r4a-live { display:inline-flex; align-items:center; gap:5px; font-size:10px; color:#fff; }
+    #r4a .r4a-live::before { content:""; width:6px; height:6px; border-radius:50%; background:#19d27c; box-shadow:0 0 8px #19d27c; animation:r4a-pulse 1.4s infinite; }
+
+    /* floating badges around phone */
+    #r4a .r4a-float-badge {
+      position: absolute; background: rgba(18,18,22,0.9); border: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-radius: 14px; padding: 12px 14px; font-size: 12px; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 20px 40px -20px rgba(0,0,0,0.8);
+    }
+    #r4a .r4a-float-badge b { font-family:'Oswald'; font-size: 16px; display:block; }
+    #r4a .r4a-float-badge .r4a-fb-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(225,6,0,0.15); color: var(--red-bright); font-size: 17px; }
+    #r4a .r4a-fb-1 { top: 60px; left: -28px; animation: r4a-float 5s ease-in-out infinite; }
+    #r4a .r4a-fb-2 { bottom: 90px; right: -34px; animation: r4a-float 5.6s ease-in-out infinite .5s; }
+    #r4a .r4a-fb-3 { bottom: 18px; left: 0; animation: r4a-float 6.4s ease-in-out infinite .9s; }
+
+    /* ---------- marquee ticker ---------- */
+    #r4a .r4a-ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #0a0a0c, #050505); overflow: hidden; }
+    #r4a .r4a-ticker-track { display: flex; gap: 0; white-space: nowrap; animation: r4a-marquee 26s linear infinite; }
+    #r4a .r4a-ticker-track:hover { animation-play-state: paused; }
+    #r4a .r4a-ticker-track span { font-family: 'Oswald'; font-size: 22px; text-transform: uppercase; letter-spacing: 2px; padding: 18px 26px; color: rgba(255,255,255,0.55); display: inline-flex; align-items: center; gap: 26px; }
+    #r4a .r4a-ticker-track span::after { content: "✦"; color: var(--red); font-size: 14px; }
+
+    /* ============================================================
+       SECTION SHELL + REVEAL
+    ============================================================ */
+    #r4a section { position: relative; z-index: 1; }
+    #r4a .r4a-sec { padding: 100px 0; }
+    #r4a .r4a-sec-head { max-width: 660px; margin: 0 auto 60px; text-align: center; }
+    #r4a .r4a-sec-head h2 { font-size: clamp(30px, 4.4vw, 50px); font-weight: 700; text-transform: uppercase; margin: 18px 0 14px; }
+    #r4a .r4a-sec-head p { color: var(--muted); font-size: 17px; }
+    #r4a .r4a-hl { color: var(--red); }
+
+    #r4a .r4a-reveal { opacity: 0; transform: translateY(38px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    #r4a .r4a-reveal.r4a-in { opacity: 1; transform: none; }
+
+    /* ============================================================
+       FEATURES
+    ============================================================ */
+    #r4a #features { background: linear-gradient(180deg, var(--black), #08080a); }
+    #r4a .r4a-feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    #r4a .r4a-card {
+      position: relative; background: linear-gradient(160deg, var(--panel), var(--ink));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 28px;
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease;
+      overflow: hidden;
+    }
+    #r4a .r4a-card::before { content:""; position:absolute; inset:0; background: radial-gradient(420px 220px at var(--mx,50%) var(--my,0%), rgba(225,6,0,0.16), transparent 60%); opacity:0; transition: opacity .35s ease; }
+    #r4a .r4a-card:hover { transform: translateY(-8px); border-color: rgba(225,6,0,0.45); box-shadow: var(--shadow-red); }
+    #r4a .r4a-card:hover::before { opacity: 1; }
+    #r4a .r4a-card .r4a-ico {
+      width: 58px; height: 58px; border-radius: 15px; display: grid; place-items: center; font-size: 26px;
+      background: linear-gradient(135deg, rgba(225,6,0,0.22), rgba(225,6,0,0.06));
+      border: 1px solid rgba(225,6,0,0.3); margin-bottom: 20px; position: relative; z-index: 1;
+      transition: transform .35s ease;
+    }
+    #r4a .r4a-card:hover .r4a-ico { transform: scale(1.08) rotate(-4deg); }
+    #r4a .r4a-card h3 { font-size: 22px; margin-bottom: 10px; position: relative; z-index: 1; }
+    #r4a .r4a-card p { color: var(--muted); font-size: 15px; position: relative; z-index: 1; }
+
+    /* ============================================================
+       HOW IT WORKS
+    ============================================================ */
+    #r4a #how { background: #08080a; }
+    #r4a .r4a-how { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
+    #r4a .r4a-steps { display: flex; flex-direction: column; gap: 14px; }
+    #r4a .r4a-step {
+      display: flex; gap: 18px; padding: 22px; border-radius: 16px; border: 1px solid var(--line);
+      background: linear-gradient(160deg, var(--panel), var(--ink)); cursor: pointer;
+      transition: border-color .3s ease, transform .3s ease, background .3s ease;
+    }
+    #r4a .r4a-step:hover, #r4a .r4a-step.r4a-active { border-color: rgba(225,6,0,0.5); transform: translateX(6px); }
+    #r4a .r4a-step.r4a-active { background: linear-gradient(160deg, rgba(225,6,0,0.12), var(--ink)); }
+    #r4a .r4a-step .r4a-num {
+      flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px; font-family: 'Oswald'; font-size: 20px; font-weight: 700;
+      display: grid; place-items: center; background: var(--red); color: #fff; box-shadow: var(--shadow-red);
+    }
+    #r4a .r4a-step h4 { font-family: 'Oswald'; font-size: 20px; margin-bottom: 4px; }
+    #r4a .r4a-step p { color: var(--muted); font-size: 14px; }
+
+    #r4a .r4a-how-visual { display: grid; place-items: center; }
+    #r4a .r4a-how-visual .r4a-phone { animation: none; transform: rotate(-3deg); transition: transform .5s ease; }
+    #r4a .r4a-how-visual .r4a-phone:hover { transform: rotate(0deg) translateY(-6px); }
+
+    /* ============================================================
+       STATS BAND
+    ============================================================ */
+    #r4a .r4a-band { background: linear-gradient(120deg, var(--red-deep), var(--red)); position: relative; overflow: hidden; }
+    #r4a .r4a-band::after { content:""; position:absolute; inset:0; background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.08) 0 22px, transparent 22px 44px); }
+    #r4a .r4a-band-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 56px 0; text-align: center; }
+    #r4a .r4a-band-grid .r4a-bnum { font-family: 'Oswald'; font-size: clamp(34px, 5vw, 54px); font-weight: 700; line-height: 1; }
+    #r4a .r4a-band-grid .r4a-blabel { text-transform: uppercase; letter-spacing: 2px; font-size: 13px; opacity: .92; margin-top: 8px; }
+    #r4a .r4a-band-grid > div { position: relative; }
+    #r4a .r4a-band-grid > div:not(:last-child)::after { content:""; position:absolute; right: -10px; top: 10%; height: 80%; width: 1px; background: rgba(255,255,255,0.25); }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #r4a .r4a-tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    #r4a .r4a-quote {
+      background: linear-gradient(160deg, var(--panel), var(--ink)); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 30px 28px; position: relative;
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+    #r4a .r4a-quote:hover { transform: translateY(-6px); border-color: rgba(225,6,0,0.4); box-shadow: var(--shadow-red); }
+    #r4a .r4a-quote .r4a-qmark { font-family: 'Oswald'; font-size: 70px; line-height: .6; color: rgba(225,6,0,0.45); }
+    #r4a .r4a-quote p { color: #e9e9ee; font-size: 15.5px; margin: 8px 0 22px; }
+    #r4a .r4a-who { display: flex; align-items: center; gap: 13px; }
+    #r4a .r4a-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--red-deep)); display: grid; place-items: center; font-family: 'Oswald'; font-weight: 700; font-size: 18px; }
+    #r4a .r4a-who b { font-size: 15px; }
+    #r4a .r4a-who span { font-size: 13px; color: var(--muted); }
+
+    /* ============================================================
+       FINAL CTA
+    ============================================================ */
+    #r4a .r4a-cta {
+      position: relative; overflow: hidden;
+      background: radial-gradient(800px 400px at 50% 0%, rgba(225,6,0,0.25), transparent 60%), #060608;
+    }
+    #r4a .r4a-cta-box {
+      position: relative; z-index: 1; text-align: center; max-width: 760px; margin: 0 auto;
+      border: 1px solid var(--line); border-radius: 28px; padding: 60px 40px;
+      background: linear-gradient(160deg, rgba(18,18,22,0.7), rgba(8,8,10,0.7));
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    #r4a .r4a-cta-box h2 { font-size: clamp(32px, 5vw, 56px); text-transform: uppercase; margin-bottom: 16px; }
+    #r4a .r4a-cta-box p { color: var(--muted); font-size: 18px; margin-bottom: 30px; }
+    #r4a .r4a-cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    #r4a .r4a-store-btn {
+      display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 14px;
+      border: 1px solid var(--line); background: #000; transition: transform .25s ease, border-color .25s ease;
+    }
+    #r4a .r4a-store-btn:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.4); }
+    #r4a .r4a-store-btn .r4a-sb-ico { font-size: 26px; }
+    #r4a .r4a-store-btn small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    #r4a .r4a-store-btn b { font-family: 'Oswald'; font-size: 17px; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #r4a footer { background: #050505; border-top: 1px solid var(--line); padding: 64px 0 28px; }
+    #r4a .r4a-foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+    #r4a .r4a-foot-grid p { color: var(--muted); font-size: 14px; margin: 16px 0 20px; max-width: 320px; }
+    #r4a .r4a-foot-col h5 { font-family: 'Oswald'; font-size: 15px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; color: #fff; }
+    #r4a .r4a-foot-col a { display: block; color: var(--muted); font-size: 14px; padding: 6px 0; transition: color .25s ease, transform .25s ease; }
+    #r4a .r4a-foot-col a:hover { color: var(--red-bright); transform: translateX(4px); }
+    #r4a .r4a-socials { display: flex; gap: 12px; }
+    #r4a .r4a-socials a { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 16px; transition: transform .25s ease, background .25s ease, border-color .25s ease; }
+    #r4a .r4a-socials a:hover { background: var(--red); border-color: var(--red); transform: translateY(-3px); }
+    #r4a .r4a-foot-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+
+    /* ============================================================
+       KEYFRAMES
+    ============================================================ */
+    @keyframes r4a-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .5; } }
+    @keyframes r4a-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    @keyframes r4a-streak { 0% { transform: translateX(-120%); } 100% { transform: translateX(260%); } }
+    @keyframes r4a-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes r4a-cardin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 980px) {
+      #r4a .r4a-hero-inner { grid-template-columns: 1fr; text-align: center; }
+      #r4a .r4a-hero p.r4a-lead { margin-left: auto; margin-right: auto; }
+      #r4a .r4a-hero-actions, #r4a .r4a-hero-stats, #r4a .r4a-store-note { justify-content: center; }
+      #r4a .r4a-phone-stage { order: -1; min-height: 560px; margin-bottom: 20px; }
+      #r4a .r4a-how { grid-template-columns: 1fr; gap: 40px; }
+      #r4a .r4a-how-visual { order: -1; }
+      #r4a .r4a-feat-grid, #r4a .r4a-tgrid { grid-template-columns: repeat(2, 1fr); }
+      #r4a .r4a-band-grid { grid-template-columns: repeat(2, 1fr); gap: 34px 20px; }
+      #r4a .r4a-band-grid > div:nth-child(2)::after { display: none; }
+      #r4a .r4a-foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      #r4a .r4a-menu {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: flex-start; gap: 0;
+        background: rgba(5,5,5,0.97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line); padding: 0 24px;
+        max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .4s ease;
+      }
+      #r4a .r4a-nav.r4a-open .r4a-menu { max-height: 320px; padding: 12px 24px 22px; }
+      #r4a .r4a-menu a { width: 100%; padding: 13px 0; border-bottom: 1px solid var(--line); }
+      #r4a .r4a-burger { display: flex; }
+      #r4a .r4a-nav-cta .r4a-btn { display: none; }
+      #r4a .r4a-sec { padding: 72px 0; }
+      #r4a .r4a-feat-grid, #r4a .r4a-tgrid { grid-template-columns: 1fr; }
+      #r4a .r4a-band-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      #r4a .r4a-wrap { padding: 0 18px; }
+      #r4a .r4a-phone { width: 250px; height: 520px; }
+      #r4a .r4a-fb-2 { right: -10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #r4a *, #r4a *::before, #r4a *::after { animation: none !important; transition: none !important; }
+      #r4a .r4a-reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+
+  <!-- ============================ NAVBAR ============================ -->
+  <nav class="r4a-nav" id="r4aNav">
+    <div class="r4a-nav-inner">
+      <a href="#r4aTop" class="r4a-logo">
+        <span class="r4a-logo-mark"><span></span></span>
+        RACE<b>4</b>ALL
+      </a>
+      <ul class="r4a-menu">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#stats">Why us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#download">Download</a></li>
+      </ul>
+      <div class="r4a-nav-cta">
+        <a href="#download" class="r4a-btn r4a-btn-primary">Get the App</a>
+        <button class="r4a-burger" id="r4aBurger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================ HERO ============================ -->
+  <header class="r4a-hero" id="r4aTop">
+    <div class="r4a-hero-bg">
+      <div class="r4a-streaks" id="r4aStreaks"></div>
+      <div class="r4a-grid-floor"></div>
+    </div>
+    <div class="r4a-wrap">
+      <div class="r4a-hero-inner">
+        <div class="r4a-hero-copy">
+          <span class="r4a-eyebrow r4a-reveal">India's #1 Racing Events App</span>
+          <h1 class="r4a-reveal">Book Every <span class="r4a-hl">Race.</span><br>Anywhere in India.</h1>
+          <p class="r4a-lead r4a-reveal">From F1 viewing parties to karting, drag nights, rallycross and superbike GPs — discover, book and manage every racing event across the country from one lightning-fast app.</p>
+          <div class="r4a-hero-actions r4a-reveal">
+            <a href="#download" class="r4a-btn r4a-btn-primary">Download Free
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#how" class="r4a-btn r4a-btn-ghost">See how it works</a>
+          </div>
+          <div class="r4a-store-note r4a-reveal">
+            <span class="r4a-stars">★★★★★</span> 4.9 rating · 250k+ racers booking nationwide
+          </div>
+          <div class="r4a-hero-stats r4a-reveal">
+            <div class="r4a-stat"><b data-count="500" data-suffix="+">0</b><span>Events / month</span></div>
+            <div class="r4a-stat"><b data-count="28" data-suffix="">0</b><span>States covered</span></div>
+            <div class="r4a-stat"><b data-count="60" data-suffix="s">0</b><span>Avg. booking time</span></div>
+          </div>
+        </div>
+
+        <div class="r4a-phone-stage r4a-reveal">
+          <div class="r4a-float-badge r4a-fb-1">
+            <div class="r4a-fb-ico">⚡</div>
+            <div><b>Instant</b><span style="color:var(--muted)">e-tickets</span></div>
+          </div>
+          <div class="r4a-float-badge r4a-fb-2">
+            <div class="r4a-fb-ico">📍</div>
+            <div><b>28 States</b><span style="color:var(--muted)">live coverage</span></div>
+          </div>
+          <div class="r4a-float-badge r4a-fb-3">
+            <div class="r4a-fb-ico">🔔</div>
+            <div><b>Real-time</b><span style="color:var(--muted)">race alerts</span></div>
+          </div>
+
+          <div class="r4a-phone">
+            <div class="r4a-screen">
+              <div class="r4a-screen-top">
+                <small>📍 Showing races near you</small>
+                <h4>Upcoming Races</h4>
+              </div>
+              <div class="r4a-screen-search">🔎 Search F1, karting, rally, MotoGP…</div>
+              <div class="r4a-screen-list">
+                <div class="r4a-event-card" style="animation-delay:.1s">
+                  <div class="r4a-ec-ico">🏎️</div>
+                  <div><h5>Indian Racing League</h5><span>Chennai · Sat 8:00 PM</span></div>
+                  <div class="r4a-ec-go">Book</div>
+                </div>
+                <div class="r4a-event-card" style="animation-delay:.25s">
+                  <div class="r4a-ec-ico">🏍️</div>
+                  <div><h5>Superbike GP Night</h5><span class="r4a-live">LIVE · 1,204 booked</span></div>
+                  <div class="r4a-ec-go">Book</div>
+                </div>
+                <div class="r4a-event-card" style="animation-delay:.4s">
+                  <div class="r4a-ec-ico">🏁</div>
+                  <div><h5>Karting Championship</h5><span>Bengaluru · Sun 11 AM</span></div>
+                  <div class="r4a-ec-go">Book</div>
+                </div>
+                <div class="r4a-event-card" style="animation-delay:.55s">
+                  <div class="r4a-ec-ico">💨</div>
+                  <div><h5>Drag Race Showdown</h5><span>Mumbai · Fri 7 PM</span></div>
+                  <div class="r4a-ec-go">Book</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ TICKER ============================ -->
+  <div class="r4a-ticker">
+    <div class="r4a-ticker-track" id="r4aTicker">
+      <span>Formula Racing</span><span>Karting</span><span>Superbike GP</span><span>Drag Racing</span><span>Rallycross</span><span>Drift Battles</span><span>Endurance</span><span>MotoGP Nights</span>
+      <span>Formula Racing</span><span>Karting</span><span>Superbike GP</span><span>Drag Racing</span><span>Rallycross</span><span>Drift Battles</span><span>Endurance</span><span>MotoGP Nights</span>
+    </div>
+  </div>
+
+  <!-- ============================ FEATURES ============================ -->
+  <section class="r4a-sec" id="features">
+    <div class="r4a-wrap">
+      <div class="r4a-sec-head r4a-reveal">
+        <span class="r4a-eyebrow">Built for racers</span>
+        <h2>Everything you need to <span class="r4a-hl">never miss a race</span></h2>
+        <p>One app to discover, book and track every motorsport event happening across India — fast, reliable and made for the adrenaline crowd.</p>
+      </div>
+      <div class="r4a-feat-grid">
+        <div class="r4a-card r4a-reveal" data-tilt>
+          <div class="r4a-ico">🔍</div>
+          <h3>Smart Event Discovery</h3>
+          <p>Browse curated races by city, type and date. Personalised feeds surface the events you actually care about.</p>
+        </div>
+        <div class="r4a-card r4a-reveal" data-tilt>
+          <div class="r4a-ico">⚡</div>
+          <h3>60-Second Booking</h3>
+          <p>Pick your seat, pay securely and get an instant e-ticket. No queues, no paperwork, no hassle.</p>
+        </div>
+        <div class="r4a-card r4a-reveal" data-tilt>
+          <div class="r4a-ico">🇮🇳</div>
+          <h3>Nationwide Coverage</h3>
+          <p>From Chennai's circuits to Himalayan rallies — 500+ events a month across 28 states, all in one place.</p>
+        </div>
+        <div class="r4a-card r4a-reveal" data-tilt>
+          <div class="r4a-ico">🔔</div>
+          <h3>Real-Time Updates</h3>
+          <p>Live schedules, weather delays, lineup changes and seat availability pushed to you the second they happen.</p>
+        </div>
+        <div class="r4a-card r4a-reveal" data-tilt>
+          <div class="r4a-ico">🎟️</div>
+          <h3>Wallet & Passes</h3>
+          <p>All your tickets in one secure wallet. Season passes, group bookings and easy transfers built in.</p>
+        </div>
+        <div class="r4a-card r4a-reveal" data-tilt>
+          <div class="r4a-ico">🛡️</div>
+          <h3>Secure & Verified</h3>
+          <p>Only official, verified organisers. Encrypted payments and a money-back guarantee on cancelled events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ HOW IT WORKS ============================ -->
+  <section class="r4a-sec" id="how">
+    <div class="r4a-wrap">
+      <div class="r4a-sec-head r4a-reveal">
+        <span class="r4a-eyebrow">Three steps to the grid</span>
+        <h2>From <span class="r4a-hl">discovery</span> to the starting line</h2>
+        <p>Booking your next race is faster than a pit stop. Here's how Race4All gets you trackside.</p>
+      </div>
+      <div class="r4a-how">
+        <div class="r4a-steps">
+          <div class="r4a-step r4a-active r4a-reveal" data-step="1">
+            <div class="r4a-num">1</div>
+            <div><h4>Discover events near you</h4><p>Open the app and instantly see every race happening around you and across India — filtered by type, date and distance.</p></div>
+          </div>
+          <div class="r4a-step r4a-reveal" data-step="2">
+            <div class="r4a-num">2</div>
+            <div><h4>Pick your spot & book</h4><p>Choose grandstand, paddock or VIP. Secure checkout and your e-ticket lands in your wallet in seconds.</p></div>
+          </div>
+          <div class="r4a-step r4a-reveal" data-step="3">
+            <div class="r4a-num">3</div>
+            <div><h4>Show up & feel the roar</h4><p>Scan your pass at the gate, get live race alerts, and enjoy the adrenaline. We handle the rest.</p></div>
+          </div>
+        </div>
+        <div class="r4a-how-visual r4a-reveal">
+          <div class="r4a-phone">
+            <div class="r4a-screen" id="r4aHowScreen">
+              <!-- step content injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STATS BAND ============================ -->
+  <section class="r4a-band" id="stats">
+    <div class="r4a-wrap">
+      <div class="r4a-band-grid">
+        <div class="r4a-reveal"><div class="r4a-bnum" data-count="250" data-suffix="k+">0</div><div class="r4a-blabel">Active racers</div></div>
+        <div class="r4a-reveal"><div class="r4a-bnum" data-count="500" data-suffix="+">0</div><div class="r4a-blabel">Events monthly</div></div>
+        <div class="r4a-reveal"><div class="r4a-bnum" data-count="28" data-suffix="">0</div><div class="r4a-blabel">States covered</div></div>
+        <div class="r4a-reveal"><div class="r4a-bnum" data-count="99" data-suffix="%">0</div><div class="r4a-blabel">On-time entries</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TESTIMONIALS ============================ -->
+  <section class="r4a-sec" id="reviews">
+    <div class="r4a-wrap">
+      <div class="r4a-sec-head r4a-reveal">
+        <span class="r4a-eyebrow">Loved by the paddock</span>
+        <h2>Racers across India <span class="r4a-hl">trust the grid</span></h2>
+        <p>Over 250,000 fans, drivers and clubs book their motorsport experiences with Race4All.</p>
+      </div>
+      <div class="r4a-tgrid">
+        <div class="r4a-quote r4a-reveal">
+          <div class="r4a-qmark">“</div>
+          <p>I booked a karting championship in Bengaluru in under a minute. The live alerts even told me about a schedule change before the organiser emailed. Unreal.</p>
+          <div class="r4a-who"><div class="r4a-avatar">AK</div><div><b>Arjun Kapoor</b><span>Weekend racer · Bengaluru</span></div></div>
+        </div>
+        <div class="r4a-quote r4a-reveal">
+          <div class="r4a-qmark">“</div>
+          <p>As an organiser, Race4All filled our grandstands. Verified bookings, instant payouts and a fanbase that finds us across the whole country.</p>
+          <div class="r4a-who"><div class="r4a-avatar">PS</div><div><b>Priya Sharma</b><span>Event organiser · Chennai</span></div></div>
+        </div>
+        <div class="r4a-quote r4a-reveal">
+          <div class="r4a-qmark">“</div>
+          <p>Finally one app for every kind of race — F1 nights, drag meets, superbike GPs. The black-and-red UI feels as premium as the events themselves.</p>
+          <div class="r4a-who"><div class="r4a-avatar">RM</div><div><b>Rohit Menon</b><span>Motorsport fan · Mumbai</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FINAL CTA ============================ -->
+  <section class="r4a-sec r4a-cta" id="download">
+    <div class="r4a-wrap">
+      <div class="r4a-cta-box r4a-reveal">
+        <span class="r4a-eyebrow">Your seat is waiting</span>
+        <h2>The grid is set.<br><span class="r4a-hl">Are you in?</span></h2>
+        <p>Download Race4All and book your next racing event anywhere in India — free, in seconds.</p>
+        <div class="r4a-cta-actions">
+          <a href="#" class="r4a-store-btn">
+            <span class="r4a-sb-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.5 2.1 2.5 2 1-.1 1.4-.6 2.6-.6s1.5.6 2.6.6 1.7-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.2zM14.7 6.3c.5-.7.9-1.6.8-2.6-.8 0-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.5.9.1 1.8-.4 2.4-1.1z"/></svg></span>
+            <span><small>Download on the</small><b>App Store</b></span>
+          </a>
+          <a href="#" class="r4a-store-btn">
+            <span class="r4a-sb-ico"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3.6 2.3 13.4 12 3.6 21.7c-.3-.2-.5-.6-.5-1.1V3.4c0-.5.2-.9.5-1.1z" fill="#ff2b22"/><path d="M16.9 8.5 13.4 12l3.5 3.5 3.1-1.8c.9-.5.9-1.9 0-2.4l-3.1-1.8z" fill="#e10600"/><path d="M3.6 2.3c.3-.2.7-.2 1.1 0l11.2 6.2-3.5 3.5L3.6 2.3z" fill="#fff"/><path d="M13.4 12l3.5 3.5L5.7 21.7c-.4.2-.8.2-1.1 0L13.4 12z" fill="#cfcfd6"/></svg></span>
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+        <div class="r4a-store-note" style="justify-content:center;margin-top:24px;">
+          <span class="r4a-stars">★★★★★</span> No card required · Free to download · Cancel anytime
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer>
+    <div class="r4a-wrap">
+      <div class="r4a-foot-grid">
+        <div class="r4a-foot-col">
+          <a href="#r4aTop" class="r4a-logo"><span class="r4a-logo-mark"><span></span></span> RACE<b>4</b>ALL</a>
+          <p>India's premium platform to discover and book every racing event nationwide. Built by racers, for racers.</p>
+          <div class="r4a-socials">
+            <a href="#" aria-label="Instagram">◎</a>
+            <a href="#" aria-label="X">✕</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="Facebook">f</a>
+          </div>
+        </div>
+        <div class="r4a-foot-col">
+          <h5>Product</h5>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#download">Download app</a>
+          <a href="#stats">Coverage</a>
+        </div>
+        <div class="r4a-foot-col">
+          <h5>Company</h5>
+          <a href="#">About us</a>
+          <a href="#">Organisers</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="r4a-foot-col">
+          <h5>Support</h5>
+          <a href="#">Help centre</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Terms of service</a>
+        </div>
+      </div>
+      <div class="r4a-foot-bottom">
+        <span>© <span id="r4aYear">2026</span> Race4All Technologies Pvt. Ltd. All rights reserved.</span>
+        <span>Made in India 🇮🇳 · for every race, everywhere.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var root = document.getElementById('r4a');
+    if (!root) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Sticky nav background on scroll ---------- */
+    var nav = root.querySelector('#r4aNav');
+    function onScroll() {
+      if (window.scrollY > 30) nav.classList.add('r4a-scrolled');
+      else nav.classList.remove('r4a-scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- Mobile menu ---------- */
+    var burger = root.querySelector('#r4aBurger');
+    burger.addEventListener('click', function () { nav.classList.toggle('r4a-open'); });
+    root.querySelectorAll('.r4a-menu a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('r4a-open'); });
+    });
+
+    /* ---------- Smooth scroll for in-page anchors ---------- */
+    root.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (id.length < 2) return;
+        var target = root.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        var navH = nav.offsetHeight;
+        var y = target.getBoundingClientRect().top + window.scrollY - navH + 1;
+        window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+
+    /* ---------- Build animated speed streaks ---------- */
+    var streaks = root.querySelector('#r4aStreaks');
+    if (streaks && !reduce) {
+      for (var i = 0; i < 7; i++) {
+        var s = document.createElement('i');
+        s.style.top = (8 + Math.random() * 84) + '%';
+        s.style.left = '-40%';
+        s.style.animationDuration = (2.4 + Math.random() * 2.6) + 's';
+        s.style.animationDelay = (Math.random() * 4) + 's';
+        s.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2);
+        streaks.appendChild(s);
+      }
+    }
+
+    /* ---------- Scroll reveal (staggered) ---------- */
+    var reveals = Array.prototype.slice.call(root.querySelectorAll('.r4a-reveal'));
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            var sibs = Array.prototype.slice.call((el.parentElement || root).children).filter(function (c) { return c.classList.contains('r4a-reveal'); });
+            var idx = sibs.indexOf(el);
+            el.style.transitionDelay = (idx > 0 ? Math.min(idx * 0.09, 0.5) : 0) + 's';
+            el.classList.add('r4a-in');
+            io.unobserve(el);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('r4a-in'); });
+    }
+
+    /* ---------- Animated counters ---------- */
+    function animateCount(el) {
+      var target = parseFloat(el.getAttribute('data-count')) || 0;
+      var suffix = el.getAttribute('data-suffix') || '';
+      var dur = 1500, start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var val = Math.round(target * eased);
+        el.textContent = val + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(step);
+    }
+    var counters = root.querySelectorAll('[data-count]');
+    if ('IntersectionObserver' in window && !reduce) {
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { animateCount(entry.target); cio.unobserve(entry.target); }
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(function (el) { cio.observe(el); });
+    } else {
+      counters.forEach(function (el) { el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || ''); });
+    }
+
+    /* ---------- Pointer-tracked glow on feature cards ---------- */
+    if (!reduce) {
+      root.querySelectorAll('[data-tilt]').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+          card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+        });
+      });
+    }
+
+    /* ---------- How-it-works interactive phone ---------- */
+    var howScreen = root.querySelector('#r4aHowScreen');
+    var steps = root.querySelectorAll('.r4a-step');
+    var screens = {
+      '1': '<div class="r4a-screen-top"><small>📍 28 states · live now</small><h4>Discover Races</h4></div>'
+         + '<div class="r4a-screen-search">🔎 Filter by city, type & date…</div>'
+         + '<div class="r4a-screen-list">'
+         + '<div class="r4a-event-card"><div class="r4a-ec-ico">🏎️</div><div><h5>F1 Viewing Party</h5><span>Delhi · Tonight</span></div><div class="r4a-ec-go">View</div></div>'
+         + '<div class="r4a-event-card"><div class="r4a-ec-ico">🏁</div><div><h5>Karting Open</h5><span>Bengaluru · Sun</span></div><div class="r4a-ec-go">View</div></div>'
+         + '<div class="r4a-event-card"><div class="r4a-ec-ico">🏍️</div><div><h5>Superbike GP</h5><span class="r4a-live">LIVE</span></div><div class="r4a-ec-go">View</div></div>'
+         + '</div>',
+      '2': '<div class="r4a-screen-top"><small>🎟️ Select your seat</small><h4>Superbike GP</h4></div>'
+         + '<div class="r4a-screen-list">'
+         + '<div class="r4a-event-card"><div class="r4a-ec-ico">🥇</div><div><h5>VIP Paddock</h5><span>₹4,999 · 6 left</span></div><div class="r4a-ec-go">Pick</div></div>'
+         + '<div class="r4a-event-card" style="border-color:rgba(225,6,0,0.6)"><div class="r4a-ec-ico">🎫</div><div><h5>Grandstand A</h5><span>₹1,499 · selected</span></div><div class="r4a-ec-go">✓</div></div>'
+         + '<div class="r4a-event-card"><div class="r4a-ec-ico">🪑</div><div><h5>General</h5><span>₹699 · available</span></div><div class="r4a-ec-go">Pick</div></div>'
+         + '</div>'
+         + '<div style="margin:auto 14px 16px;"><div class="r4a-ec-go" style="display:block;text-align:center;padding:13px;font-size:13px;">Pay ₹1,499 securely →</div></div>',
+      '3': '<div class="r4a-screen-top"><small>✅ Booking confirmed</small><h4>You\'re on the grid!</h4></div>'
+         + '<div style="margin:8px 16px;background:linear-gradient(135deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;">'
+         + '<div style="font-size:46px;">🏁</div>'
+         + '<div style="font-family:Oswald;font-size:19px;margin-top:6px;">Superbike GP Night</div>'
+         + '<div style="color:var(--muted);font-size:12px;margin:4px 0 14px;">Grandstand A · Gate 3 · Fri 7:00 PM</div>'
+         + '<div style="height:54px;border-radius:8px;background:repeating-linear-gradient(90deg,#fff 0 3px,#000 3px 6px);"></div>'
+         + '<div style="color:var(--muted);font-size:11px;margin-top:10px;letter-spacing:2px;">SCAN AT ENTRY · R4A-88412</div>'
+         + '</div>'
+         + '<div style="margin:auto 16px 16px;color:var(--muted);font-size:12px;text-align:center;">🔔 Live race alerts are now on</div>'
+    };
+    function setStep(n) {
+      steps.forEach(function (s) { s.classList.toggle('r4a-active', s.getAttribute('data-step') === n); });
+      if (howScreen) { howScreen.style.opacity = '0'; setTimeout(function () { howScreen.innerHTML = screens[n]; howScreen.style.opacity = '1'; }, reduce ? 0 : 180); }
+    }
+    if (howScreen) { howScreen.style.transition = 'opacity .25s ease'; }
+    steps.forEach(function (s) {
+      s.addEventListener('mouseenter', function () { setStep(s.getAttribute('data-step')); });
+      s.addEventListener('click', function () { setStep(s.getAttribute('data-step')); });
+    });
+    setStep('1');
+
+    /* auto-cycle steps until user interacts */
+    var auto = true, cur = 1;
+    root.querySelector('#how').addEventListener('mouseenter', function () { auto = false; });
+    if (!reduce) {
+      setInterval(function () { if (!auto) return; cur = cur % 3 + 1; setStep(String(cur)); }, 3200);
+    }
+
+    /* ---------- Footer year ---------- */
+    var y = root.querySelector('#r4aYear');
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+  </script>
+</div>
